@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台中市停車費查詢（教學展示）</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="top-notice">
+    此頁面為課堂教學展示用途，不連接官方系統、不傳送、不儲存任何資料，請勿輸入真實個人資訊。
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-main">e-Bill <span>全國繳費網</span></div>
+        <div class="brand-sub">Safe | Quick | Convenient</div>
+      </div>
+
+      <nav class="top-nav">
+        <a href="#">回首頁</a>
+        <a href="#">網站導覽</a>
+        <a href="#">問題與協助</a>
+        <a href="#">自我環境檢測</a>
+        <a href="#">繳費限額</a>
+        <a href="#">費用搜尋</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="title-bar">
+    <div class="title-inner">
+      <div class="icon-circle">🚗</div>
+      <div class="title-label">台中市停車費</div>
+    </div>
+  </section>
+
+  <main class="page-wrap">
+    <section class="panel">
+      <h2 class="panel-title">相關說明</h2>
+      <ol class="info-list">
+        <li>流程進度：輸入查詢資訊 ＞ 確認頁 ＞ 查詢結果。</li>
+        <li>本頁僅用於前端版型與互動教學，不會實際查詢停車費帳單。</li>
+        <li>如查無資料，請以正式官方公告或實際服務窗口資訊為準。</li>
+        <li>請勿輸入真實車號、身分證字號、信用卡資料或其他敏感資訊。</li>
+        <li>本頁以停車費查詢情境為主題，展示常見查詢表單版面設計。</li>
+        <li>下方結果僅為前端示範訊息，不代表任何真實繳費資訊。</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">台中市停車查詢頁面</h2>
+
+      <div class="progress-wrap">
+        <div class="progress-step active">
+          <div class="step-circle">1</div>
+          <div class="step-text">輸入查詢資料</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="progress-step">
+          <div class="step-circle">2</div>
+          <div class="step-text">確認資料</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="progress-step">
+          <div class="step-circle">3</div>
+          <div class="step-text">查詢結果</div>
+        </div>
+      </div>
+
+      <div class="query-box">
+        <div class="form-row">
+          <div class="label">車輛種類 <span class="required">(必填)</span></div>
+          <div class="content">
+            <label><input type="radio" name="vehicleType" value="汽車" checked /> 汽車</label>
+            <label><input type="radio" name="vehicleType" value="機車" /> 機車</label>
+            <label><input type="radio" name="vehicleType" value="微型電動二輪車" /> 微型電動二輪車</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="label">車牌號碼 <span class="required">(必填)</span></div>
+          <div class="content plate-row">
+            <input
+              type="text"
+              id="plate"
+              class="text-input plate-input"
+              placeholder="例如：ABC-1234"
+            />
+            <p class="hint">
+              請依車牌格式完整輸入，僅作為教學展示用途，請勿輸入真實資料。
+            </p>
+            <p class="field-error" id="plateError"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="label">查詢說明</div>
+          <div class="content note-text">
+            本頁模擬停車費查詢畫面。送出後將顯示示範結果，不會進行任何真實帳單查詢。
+          </div>
+        </div>
+
+        <div class="form-row captcha-section">
+          <div class="label">動態圖像驗證碼 <span class="required">(必填)</span></div>
+          <div class="content">
+            <div class="captcha-display-row">
+              <canvas id="captchaCanvas" width="190" height="58"></canvas>
+              <div class="captcha-actions">
+                <button type="button" id="refreshCaptcha" class="text-link">重新產生</button>
+              </div>
+            </div>
+
+            <div class="captcha-input-wrap">
+              <label for="captchaInput" class="captcha-label">請輸入上圖中看到的數字</label>
+              <input
+                type="text"
+                id="captchaInput"
+                class="text-input short-input"
+                placeholder="請輸入驗證碼"
+              />
+              <p class="field-error" id="captchaError"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button type="button" class="btn btn-back">回上一頁</button>
+          <button type="button" class="btn btn-submit" id="submitBtn">確認送出</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result-box" id="resultBox">
+      <h3>查詢結果（示範）</h3>
+
+      <div class="result-status">
+        <span class="status-badge">示範查詢完成</span>
+        <span class="status-note">此區塊僅顯示前端模擬結果，不代表真實繳費資訊。</span>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-item">
+          <div class="result-label">車輛種類</div>
+          <div class="result-value" id="resultVehicleType">-</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">車牌號碼</div>
+          <div class="result-value" id="resultPlate">-</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">查詢狀態</div>
+          <div class="result-value">示範資料</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">應繳金額</div>
+          <div class="result-value">NT$ 120（展示）</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">繳費期限</div>
+          <div class="result-value">2026/04/30（展示）</div>
+        </div>
+        <div class="result-item">
+          <div class="result-label">提醒事項</div>
+          <div class="result-value">請以正式官方資訊為準</div>
+        </div>
+      </div>
+
+      <div class="result-message" id="resultText"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-logo">中華民國銀行公會</div>
+        <div class="footer-links">
+          <a href="#">關於 e-Bill</a>
+          <a href="#">隱私權聲明</a>
+          <a href="#">使用聲明</a>
+          <a href="#">個資保護法告知</a>
+          <a href="#">網路安全提醒</a>
+        </div>
+        <p>全國繳費網 版權所有 僅供教學展示用。</p>
+      </div>
+
+      <div class="footer-right">
+        <div class="app-box">
+          <div class="app-title">教學展示頁</div>
+          <div class="qr-mock">QR</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
